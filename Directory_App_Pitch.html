@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory App - Ground Zero Pitch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --gold: #d4af37;
+            --light: #ffffff;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--black);
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            background: var(--light);
+            border-bottom: 1px solid #e0e0e0;
+            page-break-after: always;
+        }
+
+        .slide.dark {
+            background: var(--black);
+            color: var(--light);
+        }
+
+        .slide.dark h1, .slide.dark h2 {
+            color: var(--light);
+        }
+
+        .slide.gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #c9a961 100%);
+            color: var(--black);
+        }
+
+        .slide.gold h1, .slide.gold h2 {
+            color: var(--black);
+        }
+
+        .slide-content {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            opacity: 0.8;
+            font-weight: 400;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .important-box {
+            background: #fff3cd;
+            border-left: 5px solid #ff6b6b;
+            padding: 25px;
+            margin: 40px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feature-list li {
+            font-size: 18px;
+            padding: 12px 0 12px 40px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .pricing-box {
+            background: var(--black);
+            color: var(--light);
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .price {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 20px 0;
+        }
+
+        .comp-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .comp-cell {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .comp-cell.header {
+            background: var(--black);
+            color: var(--light);
+            border: 2px solid var(--black);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .comp-cell.better {
+            background: #f0f9ff;
+            border: 2px solid var(--gold);
+        }
+
+        .comp-cell p {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .timeline-item {
+            background: #f5f5f5;
+            padding: 20px;
+            border-left: 4px solid var(--gold);
+            border-radius: 2px;
+        }
+
+        .timeline-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .timeline-item p {
+            font-size: 14px;
+            margin: 0;
+            color: #666;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .two-col h3 {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .comp-row, .timeline, .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide dark">
+        <div class="slide-content">
+            <div class="logo">Onyx Mercer</div>
+            <h1>Build Your Directory App</h1>
+            <p class="subtitle">4 weeks. You own the code. Better than hiring a dev shop.</p>
+            <p style="font-size: 20px; margin-top: 60px; opacity: 0.8;">I guide you. You build it. Using Google AI Studio + Node.js.</p>
+            <p style="font-size: 16px; opacity: 0.6; margin-top: 60px;">R35,000–R60,000. Not R100K+.</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: You Build The Code -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Important: You Build The Code</h2>
+            <div class="important-box">
+                This is NOT a development service. <br><br>
+                I teach you the methodology and guide the architecture. <br>
+                YOU generate the code using Google AI Studio and build it. <br>
+                YOU own and control everything.
+            </div>
+            <h3 style="margin-top: 50px;">Why This Matters</h3>
+            <div class="feature-list">
+                <li>You own 100% of the code (no vendor lock-in)</li>
+                <li>You understand how it works</li>
+                <li>You can modify it anytime</li>
+                <li>You can hire developers later if needed</li>
+                <li>No licensing or royalties to anyone</li>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: The Problem -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Traditional Dev Shop</h2>
+            <div class="feature-list">
+                <li>12-16 weeks to launch</li>
+                <li>R100K-R300K+ cost</li>
+                <li>They own the code (you're locked in)</li>
+                <li>Communication delays and revisions</li>
+                <li>Hidden costs and scope creep</li>
+                <li>You don't understand how it works</li>
+            </div>
+            <p style="margin-top: 60px; font-size: 20px; font-weight: 600; color: #d9534f;">But there's a better way.</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Ground Zero -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Ground Zero Approach</h2>
+            <div class="feature-list">
+                <li>4 weeks from start to live product</li>
+                <li>R35,000–R60,000 investment</li>
+                <li>YOU own 100% of the code</li>
+                <li>YOU build it (I guide you)</li>
+                <li>Real-time iteration based on users</li>
+                <li>No surprises, no lock-in</li>
+            </div>
+            <p style="margin-top: 60px; font-size: 18px; color: var(--gold); font-weight: 600;">I design the blueprint. You execute. You own the result.</p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Directory App Scope -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Your Directory App</h2>
+            <p style="font-size: 18px; margin-bottom: 30px;">Home listings with search, filters, user accounts, admin panel.</p>
+            <div class="feature-list">
+                <li>Property listings (photos, details, pricing)</li>
+                <li>Search & advanced filters (location, price, type)</li>
+                <li>Map integration (show on map)</li>
+                <li>User accounts (signup, login, saved listings)</li>
+                <li>Admin panel (add/edit properties)</li>
+                <li>Contact forms (inquiries)</li>
+                <li>Responsive design (mobile & desktop)</li>
+            </div>
+            <p style="margin-top: 40px; font-size: 16px; color: #666;"><strong>This is Complex.</strong> Angular + Node + Database. Priced at R35K-R60K depending on support level.</p>
+        </div>
+    </div>
+
+    <!-- Slide 6: Comparison -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Ground Zero vs Dev Shop</h2>
+            <div class="comp-row">
+                <div class="comp-cell header">Metric</div>
+                <div class="comp-cell header">Dev Shop</div>
+                <div class="comp-cell header">Ground Zero</div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-cell"><strong>Timeline</strong></div>
+                <div class="comp-cell">12-16 weeks</div>
+                <div class="comp-cell better"><strong>4 weeks</strong></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-cell"><strong>Cost</strong></div>
+                <div class="comp-cell">R100K-R300K+</div>
+                <div class="comp-cell better"><strong>R35K-R60K</strong></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-cell"><strong>Code Ownership</strong></div>
+                <div class="comp-cell">Dev shop owns it</div>
+                <div class="comp-cell better"><strong>You own 100%</strong></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-cell"><strong>Who Builds</strong></div>
+                <div class="comp-cell">They build (black box)</div>
+                <div class="comp-cell better"><strong>You build (transparent)</strong></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-cell"><strong>Changes</strong></div>
+                <div class="comp-cell">Request, wait weeks</div>
+                <div class="comp-cell better"><strong>You change it yourself</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Pricing -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Investment</h2>
+            <div class="pricing-box">
+                <h3 style="color: var(--light); margin-top: 0;">Directory App (Complex)</h3>
+                <p style="color: var(--light); font-size: 18px;">Angular + Node.js + All Features</p>
+                <div class="price">R35K–R60K</div>
+                <p style="color: var(--light); margin-top: 30px; font-size: 16px;">Payment: 50% upfront, 50% on completion</p>
+            </div>
+            <div style="margin-top: 40px;">
+                <h3>Standard (R35,000)</h3>
+                <p>6 hours consulting + 2 weeks support. I guide you as you build.</p>
+
+                <h3 style="margin-top: 30px;">Premium (R60,000)</h3>
+                <p>10 hours consulting + 4 weeks support + 3 check-in calls. Deep guidance throughout the entire build.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Why This Pricing -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Why This Pricing</h2>
+            <h3>Standard Consulting Rates:</h3>
+            <p>• Mid-level consultant: R1,500–R3,000/hour</p>
+            <p>• Senior consultant: R3,000–R7,500/hour</p>
+            <p style="margin-top: 20px; font-size: 18px;"><strong>Ground Zero is senior-level consulting (R3,000–R6,000/hour)</strong></p>
+
+            <h3 style="margin-top: 40px;">What You're Getting:</h3>
+            <p>• Architecture design (normally R10K–R15K standalone)</p>
+            <p>• Build prompt creation (R5K–R8K)</p>
+            <p>• Code generation guidance (R10K–R15K)</p>
+            <p>• Support during build (R10K–R20K/month normally)</p>
+            <p style="margin-top: 20px; font-size: 18px;"><strong>Total value: R35K–R58K. You're paying fair market rate.</strong></p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Timeline -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>4-Week Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Week 1</h4>
+                    <p><strong>Design</strong></p>
+                    <p>Validation. Architecture. Build prompt. You understand the plan.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Week 2</h4>
+                    <p><strong>Foundation</strong></p>
+                    <p>You generate core code. Auth. Database. Listings display.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Week 3</h4>
+                    <p><strong>Features</strong></p>
+                    <p>You add search, filters, map, admin panel. Testing.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Week 4</h4>
+                    <p><strong>Live</strong></p>
+                    <p>Deploy to Vercel. Real users. Measuring metrics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Next Steps -->
+    <div class="slide gold">
+        <div class="slide-content" style="text-align: center;">
+            <h2 style="color: var(--black);">Let's Build This</h2>
+            <p style="font-size: 20px; margin: 40px 0; color: var(--black);">3 steps:</p>
+            <ol style="font-size: 18px; line-height: 2; text-align: left; display: inline-block; color: var(--black);">
+                <li>Confirm you're ready (serious about building)</li>
+                <li>Schedule 1-hour discovery call</li>
+                <li>Send first payment (50%) to lock in dates</li>
+            </ol>
+            <p style="font-size: 20px; margin-top: 60px; font-weight: 600; color: var(--black);">
+                <strong>Mpho Phoofolo</strong><br>
+                mpho.phoofolo@outlook.com
+            </p>
+            <p style="font-size: 16px; margin-top: 30px; color: var(--black);">Payment: Yoco or Bank Transfer</p>
+        </div>
+    </div>
+
+</body>
+</html>
